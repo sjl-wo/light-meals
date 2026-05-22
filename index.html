@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>轻燃 · 轻食减脂餐</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --coral: #FF5E3A;
+  --sunset: #FF6B35;
+  --mango: #FF9500;
+  --lime: #A8E100;
+  --green: #00C853;
+  --berry: #D81B60;
+  --hotpink: #FF2D78;
+  --purple: #7C4DFF;
+  --sky: #00BCD4;
+  --bg: #FFF5F0;
+}
+
+body {
+  font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+  background: #FFF5F0;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px);
+  padding: 0 40px;
+  display: flex; justify-content: space-between; align-items: center;
+  height: 64px;
+  border-bottom: 2px solid #FFE0D0;
+}
+nav .logo {
+  font-size: 24px; font-weight: 900;
+  background: linear-gradient(135deg, #FF5E3A, #FF9500);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 2px;
+}
+nav .links { display: flex; gap: 32px; }
+nav .links a {
+  text-decoration: none; color: #666; font-size: 14px; font-weight: 500;
+  transition: color 0.3s;
+}
+nav .links a:hover { color: #FF5E3A; }
+nav .cta {
+  background: linear-gradient(135deg, #FF5E3A, #FF6B35);
+  color: #fff; border: none; padding: 10px 24px; border-radius: 30px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+nav .cta:hover { transform: scale(1.05); box-shadow: 0 8px 24px rgba(255,94,58,0.4); }
+
+/* Hero */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #FFF5F0 0%, #FFE8D6 30%, #FFD4C0 60%, #FFBCA0 100%);
+  position: relative; overflow: hidden; padding-top: 64px;
+}
+.hero::before {
+  content: ''; position: absolute;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,94,58,0.25) 0%, transparent 70%);
+  top: -100px; right: -100px;
+}
+.hero::after {
+  content: ''; position: absolute;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(168,225,0,0.2) 0%, transparent 70%);
+  bottom: -80px; left: -80px;
+}
+.hero-content {
+  text-align: center; position: relative; z-index: 1; max-width: 700px;
+}
+.hero .badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #D81B60, #FF2D78);
+  color: #fff; padding: 6px 20px; border-radius: 20px;
+  font-size: 13px; font-weight: 600; letter-spacing: 1px; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: clamp(40px, 8vw, 72px); font-weight: 900; line-height: 1.1;
+  background: linear-gradient(135deg, #FF5E3A, #D81B60);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero h2 {
+  font-size: 18px; font-weight: 400; color: #888; margin-top: 16px; line-height: 1.6;
+}
+.hero-stats {
+  display: flex; gap: 48px; justify-content: center; margin-top: 40px;
+}
+.hero-stats .stat { text-align: center; }
+.hero-stats .num {
+  font-size: 42px; font-weight: 900;
+  background: linear-gradient(135deg, #FF9500, #FF5E3A);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-stats .label { font-size: 13px; color: #999; margin-top: 4px; }
+
+/* Emoji floats */
+.emoji-float {
+  position: absolute; font-size: 52px; animation: float 6s ease-in-out infinite;
+  pointer-events: none; z-index: 0; opacity: 0.8;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-20px) rotate(5deg); }
+  75% { transform: translateY(10px) rotate(-3deg); }
+}
+.emoji-float:nth-child(4) { top: 15%; left: 8%; animation-delay: 0s; }
+.emoji-float:nth-child(5) { top: 18%; right: 12%; animation-delay: -1.5s; }
+.emoji-float:nth-child(6) { bottom: 20%; left: 15%; animation-delay: -3s; }
+.emoji-float:nth-child(7) { bottom: 25%; right: 10%; animation-delay: -4.5s; }
+.emoji-float:nth-child(8) { top: 45%; left: -20px; animation-delay: -2s; font-size: 40px; }
+.emoji-float:nth-child(9) { top: 50%; right: -20px; animation-delay: -3.5s; font-size: 40px; }
+
+/* Sections */
+section { padding: 80px 40px; }
+.section-title {
+  text-align: center; margin-bottom: 56px;
+}
+.section-title h3 {
+  font-size: 36px; font-weight: 900; letter-spacing: 2px;
+}
+.section-title p { font-size: 15px; color: #999; margin-top: 8px; }
+
+/* Meal Cards Grid */
+.meals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 28px; max-width: 1200px; margin: 0 auto;
+}
+
+.meal-card {
+  border-radius: 24px; overflow: hidden;
+  background: #fff; box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s; cursor: pointer;
+}
+.meal-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.15); }
+
+.meal-card .img-area {
+  height: 220px; position: relative; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 96px;
+}
+.meal-card .img-area .cal-tag {
+  position: absolute; top: 16px; right: 16px;
+  padding: 6px 14px; border-radius: 16px;
+  font-size: 13px; font-weight: 700; color: #fff;
+}
+
+.meal-card .info { padding: 24px; }
+.meal-card .info .name { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.meal-card .info .desc { font-size: 13px; color: #999; line-height: 1.5; margin-bottom: 14px; }
+.meal-card .info .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.meal-card .info .tag {
+  padding: 4px 12px; border-radius: 12px;
+  font-size: 11px; font-weight: 600;
+}
+
+/* Why choose section */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 28px; max-width: 1000px; margin: 0 auto;
+}
+.benefit-card {
+  text-align: center; padding: 36px 24px; border-radius: 20px;
+  background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transition: transform 0.3s;
+}
+.benefit-card:hover { transform: translateY(-4px); }
+.benefit-card .icon { font-size: 56px; margin-bottom: 16px; }
+.benefit-card .title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.benefit-card .desc { font-size: 13px; color: #999; line-height: 1.6; }
+
+/* Plan cards */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px; max-width: 1100px; margin: 0 auto;
+}
+.plan-card {
+  border-radius: 24px; padding: 36px 28px; text-align: center;
+  position: relative; overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+}
+.plan-card:hover { transform: translateY(-6px); }
+.plan-card.featured { transform: scale(1.03); }
+.plan-card.featured:hover { transform: scale(1.03) translateY(-6px); }
+.plan-card .popular {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  color: #fff; font-size: 11px; font-weight: 700; padding: 4px 16px; border-radius: 12px;
+}
+.plan-card .plan-icon { font-size: 52px; margin-bottom: 14px; }
+.plan-card .plan-name { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.plan-card .plan-price { font-size: 42px; font-weight: 900; margin: 16px 0; }
+.plan-card .plan-price span { font-size: 16px; font-weight: 400; }
+.plan-card .plan-features { list-style: none; text-align: left; margin: 20px 0; }
+.plan-card .plan-features li {
+  padding: 8px 0; font-size: 14px; color: #666;
+  border-bottom: 1px solid #f5f5f5;
+}
+.plan-card .plan-features li::before { content: '✓ '; color: #00C853; font-weight: bold; }
+.plan-card .btn {
+  display: inline-block; width: 100%; padding: 14px; border-radius: 16px;
+  font-size: 16px; font-weight: 700; border: none; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.plan-card .btn:hover { transform: scale(1.03); }
+
+/* Footer */
+footer {
+  background: #1a1a1a; color: #888; text-align: center;
+  padding: 48px 40px; font-size: 13px; line-height: 2;
+}
+footer .flogo {
+  font-size: 28px; font-weight: 900;
+  background: linear-gradient(135deg, #FF5E3A, #FF9500);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Scroll animation */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  nav .links { display: none; }
+  section { padding: 48px 20px; }
+  .hero-stats { gap: 28px; }
+  .plans-grid, .meals-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">轻燃 LITE</div>
+  <div class="links">
+    <a href="#meals">精选餐品</a>
+    <a href="#plans">套餐计划</a>
+    <a href="#why">为什么选我们</a>
+  </div>
+  <button class="cta" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">立即体验</button>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <span class="emoji-float">🥑</span>
+  <span class="emoji-float">🥗</span>
+  <span class="emoji-float">🍤</span>
+  <span class="emoji-float">🫐</span>
+  <span class="emoji-float">🥦</span>
+  <span class="emoji-float">🍋</span>
+  <div class="hero-content">
+    <div class="badge">🔥 已帮助 50,000+ 人轻松减脂</div>
+    <h1>吃出轻盈<br>活出自信</h1>
+    <h2>每餐精准控制在 350 大卡以内 · 高蛋白 · 低 GI · 无反式脂肪<br>由营养师 × 米其林主厨联合研发</h2>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">50,000+</div><div class="label">累计用户</div></div>
+      <div class="stat"><div class="num">98%</div><div class="label">好评率</div></div>
+      <div class="stat"><div class="num">-5.8kg</div><div class="label">人均月减重</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 精选餐品 -->
+<section id="meals">
+  <div class="section-title reveal">
+    <h3 style="color:#D81B60;">🍽️ 主厨精选 · 六大招牌</h3>
+    <p>每道餐品都由营养师精确配比，蛋白质 ≥ 25g，碳水 ≤ 40g</p>
+  </div>
+  <div class="meals-grid">
+    <!-- 1. 香煎鸡胸藜麦碗 -->
+    <div class="meal-card reveal">
+      <div class="img-area" style="background:linear-gradient(135deg,#FFF0E6,#FFD9C0);">
+        <span style="font-size:100px;">🍗</span>
+        <span class="cal-tag" style="background:#FF5E3A;">328 kcal</span>
+      </div>
+      <div class="info">
+        <div class="name">香煎鸡胸藜麦能量碗</div>
+        <div class="desc">低温慢煮鸡胸肉 · 三色藜麦 · 烤南瓜 · 羽衣甘蓝 · 柠檬油醋汁</div>
+        <div class="tags">
+          <span class="tag" style="background:#FFF0E6;color:#FF5E3A;">高蛋白 38g</span>
+          <span class="tag" style="background:#E8F5E9;color:#2E7D32;">低脂 6g</span>
+          <span class="tag" style="background:#FFF3E0;color:#E65100;">无麸质</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 三文鱼牛油果波奇碗 -->
+    <div class="meal-card reveal">
+      <div class="img-area" style="background:linear-gradient(135deg,#FFEBEE,#FFCDD2);">
+        <span style="font-size:100px;">🐟</span>
+        <span class="cal-tag" style="background:#D81B60;">342 kcal</span>
+      </div>
+      <div class="info">
+        <div class="name">三文鱼牛油果波奇碗</div>
+        <div class="desc">挪威三文鱼刺身 · 牛油果 · 寿司饭 · 海苔碎 · 毛豆 · 日式柚子醋</div>
+        <div class="tags">
+          <span class="tag" style="background:#FCE4EC;color:#D81B60;">Omega-3 丰富</span>
+          <span class="tag" style="background:#FFF0E6;color:#FF5E3A;">高蛋白 31g</span>
+          <span class="tag" style="background:#E8F5E9;color:#00C853;">生酮友好</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 鲜虾西兰花轻食碗 -->
+    <div class="meal-card reveal">
+      <div class="img-area" style="background:linear-gradient(135deg,#FFF9C4,#FFE082);">
+        <span style="font-size:100px;">🍤</span>
+        <span class="cal-tag" style="background:#FF9500;">295 kcal</span>
+      </div>
+      <div class="info">
+        <div class="name">蒜香鲜虾西兰花碗</div>
+        <div class="desc">黑虎虾仁 · 西兰花 · 樱桃番茄 · 蒜香橄榄油 · 鹰嘴豆 · 柠檬</div>
+        <div class="tags">
+          <span class="tag" style="background:#FFF8E1;color:#FF8F00;">极低卡</span>
+          <span class="tag" style="background:#FFF0E6;color:#FF5E3A;">高蛋白 35g</span>
+          <span class="tag" style="background:#E8F5E9;color:#2E7D32;">低碳水</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 地中海烤蔬菜鹰嘴豆碗 -->
+    <div class="meal-card reveal">
+      <div class="img-area" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);">
+        <span style="font-size:100px;">🫒</span>
+        <span class="cal-tag" style="background:#2E7D32;">310 kcal</span>
+      </div>
+      <div class="info">
+        <div class="name">地中海烤蔬菜鹰嘴豆碗</div>
+        <div class="desc">烤茄子 · 甜椒 · 鹰嘴豆 · 樱桃番茄 · 黑橄榄 · 希腊酸奶 · 孜然</div>
+        <div class="tags">
+          <span class="tag" style="background:#E8F5E9;color:#2E7D32;">纯素食</span>
+          <span class="tag" style="background:#F3E5F5;color:#7B1FA2;">高纤维</span>
+          <span class="tag" style="background:#FFF0E6;color:#FF5E3A;">植物蛋白</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. 巴西莓果碗 -->
+    <div class="meal-card reveal">
+      <div class="img-area" style="background:linear-gradient(135deg,#EDE7F6,#D1C4E9);">
+        <span style="font-size:100px;">🍓</span>
+        <span class="cal-tag" style="background:#7C4DFF;">267 kcal</span>
+      </div>
+      <div class="info">
+        <div class="name">巴西莓果超级碗</div>
+        <div class="desc">巴西莓果泥 · 香蕉 · 蓝莓 · 草莓 · 椰子片 · 奇亚籽 · 格兰诺拉</div>
+        <div class="tags">
+          <span class="tag" style="background:#EDE7F6;color:#7C4DFF;">抗氧化</span>
+          <span class="tag" style="background:#FFF0E6;color:#FF5E3A;">天然果糖</span>
+          <span class="tag" style="background:#FCE4EC;color:#D81B60;">甜品替代</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. 越南鲜虾春卷组合 -->
+    <div class="meal-card reveal">
+      <div class="img-area" style="background:linear-gradient(135deg,#E0F7FA,#B2EBF2);">
+        <span style="font-size:100px;">🦐</span>
+        <span class="cal-tag" style="background:#00BCD4;">288 kcal</span>
+      </div>
+      <div class="info">
+        <div class="name">越南鲜虾米纸春卷</div>
+        <div class="desc">鲜虾 · 米粉 · 薄荷 · 生菜 · 胡萝卜丝 · 酸甜鱼露蘸酱</div>
+        <div class="tags">
+          <span class="tag" style="background:#E0F7FA;color:#00BCD4;">清爽低卡</span>
+          <span class="tag" style="background:#FFF0E6;color:#FF5E3A;">高蛋白 28g</span>
+          <span class="tag" style="background:#E8F5E9;color:#2E7D32;">零油炸</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 套餐计划 -->
+<section id="plans" style="background:linear-gradient(160deg,#FFF5F0,#FFE0CC,#FFC4A0);">
+  <div class="section-title reveal">
+    <h3 style="color:#FF5E3A;">📦 灵活套餐 · 随心选择</h3>
+    <p>全国冷链直达 · 微波 3 分钟即食 · 随时暂停</p>
+  </div>
+  <div class="plans-grid">
+    <!-- Basic -->
+    <div class="plan-card reveal" style="background:#fff;">
+      <div class="plan-icon">🥗</div>
+      <div class="plan-name" style="color:#FF9500;">轻盈入门</div>
+      <div class="plan-price" style="color:#FF9500;">¥49<span>/天</span></div>
+      <ul class="plan-features">
+        <li>每日 1 餐（午餐或晚餐）</li>
+        <li>6 款招牌菜任选</li>
+        <li>每周更新菜单</li>
+        <li>基础营养报告</li>
+        <li>微信客服支持</li>
+      </ul>
+      <button class="btn" style="background:#FF9500;color:#fff;">开始体验</button>
+    </div>
+
+    <!-- Popular -->
+    <div class="plan-card featured reveal" style="background:#fff;border:2px solid #FF5E3A;">
+      <span class="popular" style="background:#FF5E3A;">🏆 最受欢迎</span>
+      <div class="plan-icon">🔥</div>
+      <div class="plan-name" style="color:#FF5E3A;">燃脂加速</div>
+      <div class="plan-price" style="color:#FF5E3A;">¥89<span>/天</span></div>
+      <ul class="plan-features">
+        <li>每日 2 餐（午 + 晚）</li>
+        <li>全部餐品自由搭配</li>
+        <li>每周更新菜单</li>
+        <li>专属营养师 1v1</li>
+        <li>体脂追踪 + 周报</li>
+        <li>社群打卡陪伴</li>
+      </ul>
+      <button class="btn" style="background:linear-gradient(135deg,#FF5E3A,#FF6B35);color:#fff;">立即加入</button>
+    </div>
+
+    <!-- Premium -->
+    <div class="plan-card reveal" style="background:#fff;">
+      <div class="plan-icon">💎</div>
+      <div class="plan-name" style="color:#7C4DFF;">全燃定制</div>
+      <div class="plan-price" style="color:#7C4DFF;">¥139<span>/天</span></div>
+      <ul class="plan-features">
+        <li>每日 3 餐 + 2 加餐</li>
+        <li>私人定制菜单</li>
+        <li>过敏原排除定制</li>
+        <li>高级营养师全天候</li>
+        <li>月度体测 + DNA 分析</li>
+        <li>运动方案联调</li>
+      </ul>
+      <button class="btn" style="background:#7C4DFF;color:#fff;">定制方案</button>
+    </div>
+  </div>
+</section>
+
+<!-- 为什么选我们 -->
+<section id="why">
+  <div class="section-title reveal">
+    <h3 style="color:#00C853;">💚 为什么 98% 的用户选择续订？</h3>
+    <p>我们从食材到配送，每个环节都不妥协</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card reveal">
+      <div class="icon">👨‍🍳</div>
+      <div class="title">米其林研发</div>
+      <div class="desc">前米其林一星主厨主导研发，每道餐品经过 30+ 轮口味盲测，低卡不牺牲美味</div>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="icon">📊</div>
+      <div class="title">精准营养</div>
+      <div class="desc">每餐精确到克的三大营养素配比，APP 实时追踪摄入，AI 营养师动态调整</div>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="icon">🌿</div>
+      <div class="title">有机溯源</div>
+      <div class="desc">所有食材可追溯至产地农场，0 激素 · 0 农药残留 · 0 反式脂肪，通过 SGS 203 项检测</div>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="icon">📦</div>
+      <div class="title">48 小时鲜达</div>
+      <div class="desc">中央厨房当日制作，-18°C 急冻锁鲜，全国 28 城次日达，到手如现做</div>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="icon">🔥</div>
+      <div class="title">3 分钟即食</div>
+      <div class="desc">微波炉高火 3 分钟即可享用，可降解餐盒，吃完即弃，零洗碗负担</div>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="icon">🔄</div>
+      <div class="title">随时暂停</div>
+      <div class="desc">出差旅行随时暂停配送，剩余天数自动顺延，无违约金 · 无隐藏条款</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="flogo">轻燃 LITE</div>
+  <p>吃出轻盈，活出自信<br>客服热线 400-888-LITE · 工作日 9:00-21:00</p>
+  <p style="margin-top:12px;color:#555;">© 2026 轻燃 LITE · 京ICP备2026XXXXXX号 · 食品经营许可证 JY2026XXXXXX</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
